@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №2 CSS Варіант 6</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .internal-box {
+      background-color: #eef6ff;
+      border-left: 4px solid #2b6cb0;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 4px;
+    }
+
+    em {
+      color: #2b6cb0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="page-header">
+    <h1>Лабораторна робота №2</h1>
+    <p>
+      Тема: <span style="color: #90cdf4; font-weight: bold;">Каскадні таблиці стилів CSS</span>
+    </p>
+  </header>
+
+  <nav id="top-menu">
+    <a href="#basics" class="menu-link">Властивості CSS</a>
+    <a href="#accordion-section" class="menu-link">Аккордеон</a>
+    <a href="#fixed-badge" class="menu-link">Позиціонування</a>
+  </nav>
+
+  <main class="container">
+
+    <section id="basics" class="panel">
+      <h2>Демонстрація селекторів, float та position</h2>
+
+      <div class="internal-box">
+        Цей блок стилізовано через внутрішню таблицю стилів у тезі <code>&lt;style&gt;</code>, а виділений фрагмент у заголовку сторінки використовує <em>inline-стиль</em> через атрибут <code>style</code>.
+      </div>
+
+      <div class="clearfix">
+        <div class="float-block">FLOAT</div>
+        <p>
+          Цей абзац ілюструє роботу властивості <strong>float</strong>. Прямокутний блок ліворуч вирівняно за лівим краєм за допомогою <code>float: left</code>, завдяки чому текст вільно обтікає його з правого боку.
+        </p>
+      </div>
+    </section>
+
+    <section id="accordion-section" class="panel">
+      <h2>Спойлер (Accordion) засобами CSS</h2>
+
+      <div class="accordion">
+        <div class="accordion-item">
+          <input type="radio" name="css-accordion" id="tab-intro" class="accordion-toggle">
+          <label for="tab-intro" class="accordion-header">Introduction</label>
+          <div class="accordion-content">
+            <p>
+              Перемикання вкладок працює виключно завдяки зв'язці прихованих радіокнопок та міток <code>label</code> без використання сценаріїв JavaScript.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <input type="radio" name="css-accordion" id="tab-general" class="accordion-toggle" checked>
+          <label for="tab-general" class="accordion-header">General information</label>
+          <div class="accordion-content">
+            <p>
+              При натисканні на будь-який інший заголовок активна панель плавно згортається, а обрана секція розкривається за допомогою селектора сусідніх елементів <code>+</code> та властивості <code>max-height</code> із плавним переходом <code>transition</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <input type="radio" name="css-accordion" id="tab-contact" class="accordion-toggle">
+          <label for="tab-contact" class="accordion-header">Contact us</label>
+          <div class="accordion-content">
+            <p>
+              Усі правила оформлення аккордеона та макета сторінки винесено у зовнішній файл <code>style.css</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</body>
+</html>
